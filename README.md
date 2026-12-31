@@ -42,7 +42,7 @@ footer{text-align:center;padding:25px;color:#68766d}
 <p id="ai">HOA DONGだけを根拠に回答する機能です。聖典データの登録後に利用できます。</p>
 </div>
 <div class="card">
-<h2>🤲 DUA</h2>
+<h2>🤲 ZUA</h2>
 <p id="prayer">お祈りのセクション</p>
 </div>
 <div class="card">
