@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOA TO LAM AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f5f0e5;
+  color: #26382f;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #174b3b;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+header h1 { letter-spacing: 2px; }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #e8dcc4;
+}
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 14px;
+  background: #174b3b;
+  color: white;
+  cursor: pointer;
+}
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 18px;
+}
+.page { display: none; }
+.page.active { display: block; }
+.card {
+  background: white;
+  border: 1px solid #e2d7c3;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+}
+h2 { color: #174b3b; }
+select, textarea, input {
+  width: 100%;
+  padding: 11px;
+  margin: 8px 0;
+  border: 1px solid #c9bda7;
+  border-radius: 8px;
+  font: inherit;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #68766d;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>HOA TO LAM AI</h1>
+  <p>PEACE · WISDOM · FAITH</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">HOME</button>
+  <button onclick="showPage('scripture')">HOA DONG</button>
+  <button onclick="showPage('chat')">AI CHAT</button>
+  <button onclick="showPage('dua')">DUA</button>
+  <button onclick="showPage('dictionary')">DICTIONARY</button>
+  <button onclick="showPage('settings')">SETTINGS</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+  <h2>ホアトラム教へようこそ</h2>
+  <div class="card">
+    <h2>📖 HOA DONG</h2>
+    <p>ホアトラム教の聖典を読む</p>
+    <button onclick="showPage('scripture')">聖典を開く</button>
+  </div>
+  <div class="card">
+    <h2>🤲 DUA</h2>
+    <p>お祈りのページ</p>
+    <button onclick="showPage('dua')">開く</button>
+  </div>
+</section>
+
+<section id="scripture" class="page">
+  <h2>📖 HOA DONG</h2>
+  <div class="card">
+    <p>聖典の章を選択してください。</p>
+    <select id="chapter">
+      <option value="1">第1巻</option>
+      <option value="2">第2巻</option>
+      <option value="3">第3巻</option>
+      <option value="4">第4巻</option>
+      <option value="5">第5巻</option>
+      <option value="6">第6巻</option>
+      <option value="7">第7巻</option>
+      <option value="8">第8巻</option>
+      <option value="9">第9巻</option>
+      <option value="10">第10巻</option>
+    </select>
+    <button onclick="loadScripture()">表示する</button>
+    <div id="scriptureText">
+      <p>聖典の文章はまだ登録されていません。</p>
+    </div>
+  </div>
+</section>
+
+<section id="chat" class="page">
+  <h2>🤖 AI CHAT</h2>
+  <div class="card">
+    <p>HOA DONGの文章を登録すると、その内容を検索して回答する機能を追加できます。</p>
+    <p>現在はまだ回答機能は準備中です。</p>
+  </div>
+</section>
+
+<section id="dua" class="page">
+  <h2>🤲 DUA</h2>
+  <div class="card">
+    <p>ホアトラム教のお祈りのページです。</p>
+    <p>聖地コンパス機能は次の段階で追加します。</p>
+  </div>
+</section>
+
+<section id="dictionary" class="page">
+  <h2>📚 KAMANYA DICTIONARY</h2>
+  <div class="card">
+    <p>カマニャー語の辞書機能は準備中です。</p>
+  </div>
+</section>
+
+<section id="settings" class="page">
+  <h2>⚙ SETTINGS</h2>
+  <div class="card">
+    <label for="language">言語 / Language / 语言</label>
+    <select id="language">
+      <option>日本語</option>
+      <option>English</option>
+      <option>中文</option>
+    </select>
+  </div>
+</section>
+
+</main>
+
+<footer>HOA TO LAM AI · 2027</footer>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  document.getElementById(pageId).classList.add('active');
+}
+
+function loadScripture() {
+  const chapter = document.getElementById('chapter').value;
+  document.getElementById('scriptureText').innerHTML =
+    '<p>第' + chapter + '巻の聖典データはまだ登録されていません。</p>';
+}
+</script>
+
+</body>
+</html>
+  
