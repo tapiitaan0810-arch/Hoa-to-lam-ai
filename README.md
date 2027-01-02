@@ -324,5 +324,47 @@ function changeScriptureLanguage() {
   document.getElementById("scriptureLink").href = pdf;
 }
 </script>
+
+<script>
+function changeScriptureLanguage() {
+  const language =
+    document.getElementById("scriptureLanguage").value;
+
+  const pdfFiles = {
+    "ja": "HOA_DONG_.pdf",
+    "en": "HOA_DONG_EN.pdf",
+    "zh-CN": "HOA_DONG_ZH_CN.pdf",
+    "zh-TW": "HOA_DONG_ZH_TW.pdf"
+  };
+
+  const pdf = pdfFiles[language];
+
+  document.getElementById("scriptureFrame").src = pdf;
+  document.getElementById("scriptureLink").href = pdf;
+}
+</script> 
+</script>
+
+<script>
+function changeScriptureLanguage() {
+  const language =
+    document.getElementById("scriptureLanguage").value;
+
+  const pdfFiles = {
+    "ja": "HOA_DONG_.pdf",
+    "en": "HOA_DONG_EN.pdf",
+    "zh-CN": "HOA_DONG_ZH_CN.pdf",
+    "zh-TW": "HOA_DONG_ZH_TW.pdf"
+  };
+
+  const pdf = pdfFiles[language];
+
+  document.getElementById("scriptureFrame").src = pdf;
+  document.getElementById("scriptureLink").href = pdf;
+}
+</script>
+
+</body>
+</html>
 </body>
 </html>
