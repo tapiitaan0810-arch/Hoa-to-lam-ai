@@ -36,6 +36,7 @@ footer{text-align:center;padding:25px;color:#68766d}
 <div class="card">
 <h2>HOA DONG</h2>
 
+
 <p id="book">聖典を読む</p>
 
 <label for="scriptureLanguage">聖典の言語</label>
@@ -62,28 +63,7 @@ footer{text-align:center;padding:25px;color:#68766d}
     聖典PDFを別画面で開く
   </a>
 </p>
-
-
-<select id="scriptureLanguage" onchange="changeScriptureLanguage()">
-  <option value="ja">日本語</option>
-  <option value="en">English</option>
-  <option value="zh-CN">简体中文</option>
-  <option value="zh-TW">繁體中文</option>
-</select>
-
-<iframe
-  id="scriptureFrame"
-  src="HOA_DONG_.pdf"
-  width="100%"
-  height="600"
-  style="border:none; border-radius:12px;">
-</iframe>
-
-<p>
-  <a id="scriptureLink" href="HOA_DONG_.pdf" target="_blank">
-    聖典PDFを別画面で開く
-  </a>
-</p>
+，
 </div>
 <div class="card">
 <h2>🤖 AI CHAT</h2>
@@ -289,15 +269,6 @@ function handleHolyOrientation(event) {
   }
 }
 <Script>
-function changeScriptureLanguage() {
-  const language = document.getElementById("scriptureLanguage").value;
-
-  const pdfFiles = {
-    "ja": "HOA_DONG_.pdf",
-    "en": "HOA_DONG_EN.pdf",
-    "zh-CN": "HOA_DONG_ZH_CN.pdf",
-    "zh-TW": "HOA_DONG_ZH_TW.pdf"
-  };
 
   const pdf = pdfFiles[language];
 
@@ -306,62 +277,11 @@ function changeScriptureLanguage() {
 }
 </script>
 
-<script>
-function changeScriptureLanguage() {
-  const language =
-    document.getElementById("scriptureLanguage").value;
 
-  const pdfFiles = {
-    "ja": "HOA_DONG_.pdf",
-    "en": "HOA_DONG_EN.pdf",
-    "zh-CN": "HOA_DONG_ZH_CN.pdf",
-    "zh-TW": "HOA_DONG_ZH_TW.pdf"
-  };
-
-  const pdf = pdfFiles[language];
-
-  document.getElementById("scriptureFrame").src = pdf;
-  document.getElementById("scriptureLink").href = pdf;
-}
-</script>
-
-<script>
-function changeScriptureLanguage() {
-  const language =
-    document.getElementById("scriptureLanguage").value;
-
-  const pdfFiles = {
-    "ja": "HOA_DONG_.pdf",
-    "en": "HOA_DONG_EN.pdf",
-    "zh-CN": "HOA_DONG_ZH_CN.pdf",
-    "zh-TW": "HOA_DONG_ZH_TW.pdf"
-  };
-
-  const pdf = pdfFiles[language];
-
-  document.getElementById("scriptureFrame").src = pdf;
-  document.getElementById("scriptureLink").href = pdf;
-}
 </script> 
 </script>
 
 <script>
-function changeScriptureLanguage() {
-  const language =
-    document.getElementById("scriptureLanguage").value;
-
-  const pdfFiles = {
-    "ja": "HOA_DONG_.pdf",
-    "en": "HOA_DONG_EN.pdf",
-    "zh-CN": "HOA_DONG_ZH_CN.pdf",
-    "zh-TW": "HOA_DONG_ZH_TW.pdf"
-  };
-
-  const pdf = pdfFiles[language];
-
-  document.getElementById("scriptureFrame").src = pdf;
-  document.getElementById("scriptureLink").href = pdf;
-}
 </script>
 
 </body>
