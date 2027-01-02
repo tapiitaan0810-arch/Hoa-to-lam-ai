@@ -5,21 +5,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HOA TO LAM AI</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #f5f0e5;
   color: #26382f;
   font-family: Arial, sans-serif;
 }
+
 header {
   background: #174b3b;
   color: white;
   text-align: center;
   padding: 28px 15px;
 }
+
 header h1 { letter-spacing: 2px; }
+
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -28,6 +33,7 @@ nav {
   padding: 12px;
   background: #e8dcc4;
 }
+
 button {
   border: 0;
   border-radius: 9px;
@@ -35,14 +41,18 @@ button {
   background: #174b3b;
   color: white;
   cursor: pointer;
+  margin: 4px;
 }
+
 main {
   max-width: 700px;
   margin: auto;
   padding: 18px;
 }
+
 .page { display: none; }
 .page.active { display: block; }
+
 .card {
   background: white;
   border: 1px solid #e2d7c3;
@@ -50,7 +60,9 @@ main {
   padding: 18px;
   margin: 14px 0;
 }
+
 h2 { color: #174b3b; }
+
 select, textarea, input {
   width: 100%;
   padding: 11px;
@@ -59,13 +71,134 @@ select, textarea, input {
   border-radius: 8px;
   font: inherit;
 }
+
+iframe {
+  width: 100%;
+  height: 700px;
+  border: none;
+  border-radius: 12px;
+}
+
+a { color: #174b3b; }
+
 footer {
   text-align: center;
   padding: 25px;
   color: #68766d;
 }
+
+/* 伝統的なイスラム風コンパス */
+.compass-card {
+  background: linear-gradient(145deg, #174b3b, #092b22);
+  color: #f5df9a;
+  border: 2px solid #bd9950;
+  border-radius: 18px;
+  padding: 22px 14px;
+  text-align: center;
+  margin: 14px 0;
+}
+
+.compass-card h3 {
+  color: #f5df9a;
+  letter-spacing: 2px;
+}
+
+.compass {
+  width: 230px;
+  height: 230px;
+  max-width: 75vw;
+  max-height: 75vw;
+  margin: 15px auto;
+  border: 5px double #d7b66d;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle, #28604b, #102f25);
+  box-shadow: 0 0 0 5px #174b3b, 0 0 0 7px #bd9950;
+}
+
+.compass .direction {
+  position: absolute;
+  color: #f5df9a;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.compass .north {
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.compass .south {
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.compass .east {
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.compass .west {
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.needle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transition: transform 0.2s ease;
+}
+
+.needle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 17%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 76px solid #f5df9a;
+  filter: drop-shadow(0 0 3px #000);
+}
+
+.needle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 17px;
+  height: 17px;
+  background: #d7b66d;
+  border: 3px solid #fff1c5;
+  border-radius: 50%;
+}
+
+.compass-status {
+  color: #fff1c5;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.compass-button {
+  background: #bd9950;
+  color: #173b2e;
+  font-weight: bold;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
@@ -84,13 +217,40 @@ footer {
 
 <main>
 
+<!-- HOME -->
 <section id="home" class="page active">
   <h2>ホアトラム教へようこそ</h2>
+
   <div class="card">
     <h2>📖 HOA DONG</h2>
     <p>ホアトラム教の聖典を読む</p>
-    <button onclick="showPage('scripture')">聖典を開く</button>
+    <button onclick="showPage('scripture')">
+      聖典を開く
+    </button>
   </div>
+
+  <div class="card">
+    <h2>🧭 聖地コンパス</h2>
+    <p>聖地の方向を確認できます。</p>
+    <div class="compass-card">
+      <h3>HOA TO LAM</h3>
+      <div class="compass">
+        <span class="direction north">N</span>
+        <span class="direction south">S</span>
+        <span class="direction east">E</span>
+        <span class="direction west">W</span>
+        <div class="needle" id="needleHome"></div>
+      </div>
+      <p class="compass-status" id="statusHome">
+        コンパスを開始してください。
+      </p>
+      <button class="compass-button"
+        onclick="startCompass('home')">
+        コンパスを開始
+      </button>
+    </div>
+  </div>
+
   <div class="card">
     <h2>🤲 DUA</h2>
     <p>お祈りのページ</p>
@@ -98,10 +258,22 @@ footer {
   </div>
 </section>
 
+<!-- HOA DONG -->
 <section id="scripture" class="page">
   <h2>📖 HOA DONG</h2>
+
   <div class="card">
-    <p>聖典の章を選択してください。</p>
+    <p>聖典の言語を選択してください。</p>
+
+    <select id="scriptureLanguage">
+      <option value="ja">日本語</option>
+      <option value="en">English</option>
+      <option value="zh-CN">简体中文</option>
+      <option value="zh-TW">繁體中文</option>
+    </select>
+
+    <p>聖典の巻を選択してください。</p>
+
     <select id="chapter">
       <option value="1">第1巻</option>
       <option value="2">第2巻</option>
@@ -114,40 +286,57 @@ footer {
       <option value="9">第9巻</option>
       <option value="10">第10巻</option>
     </select>
+
     <button onclick="loadScripture()">表示する</button>
+
     <div id="scriptureText">
-  <h3>HOA DONG — ホアトラムの聖典</h3>
-  <iframe
-    src="HOA_DONG_.pdf"
-    width="100%"
-    height="700"
-    style="border:none; border-radius:12px;">
-  </iframe>
-  <p>
-    <a href="HOA_DONG_.pdf" target="_blank">
-      PDFを別画面で開く
-    </a>
-  </p>
+      <h3>HOA DONG — ホアトラムの聖典</h3>
+      <p>言語と巻を選んでください。</p>
     </div>
   </div>
 </section>
 
+<!-- AI CHAT -->
 <section id="chat" class="page">
   <h2>🤖 AI CHAT</h2>
   <div class="card">
-    <p>HOA DONGの文章を登録すると、その内容を検索して回答する機能を追加できます。</p>
-    <p>現在はまだ回答機能は準備中です。</p>
+    <p>HOA DONGを根拠に回答する機能です。</p>
+    <p>現在は回答機能の準備中です。</p>
+    <p>HOA DONGに明確な記述がありません。</p>
   </div>
 </section>
 
+<!-- DUA -->
 <section id="dua" class="page">
   <h2>🤲 DUA</h2>
+
   <div class="card">
     <p>ホアトラム教のお祈りのページです。</p>
-    <p>聖地コンパス機能は次の段階で追加します。</p>
+  </div>
+
+  <div class="compass-card">
+    <h3>🧭 HOA TO LAM COMPASS</h3>
+
+    <div class="compass">
+      <span class="direction north">N</span>
+      <span class="direction south">S</span>
+      <span class="direction east">E</span>
+      <span class="direction west">W</span>
+      <div class="needle" id="needleDua"></div>
+    </div>
+
+    <p class="compass-status" id="statusDua">
+      お祈りの方向を確認してください。
+    </p>
+
+    <button class="compass-button"
+      onclick="startCompass('dua')">
+      コンパスを開始
+    </button>
   </div>
 </section>
 
+<!-- DICTIONARY -->
 <section id="dictionary" class="page">
   <h2>📚 KAMANYA DICTIONARY</h2>
   <div class="card">
@@ -155,10 +344,13 @@ footer {
   </div>
 </section>
 
+<!-- SETTINGS -->
 <section id="settings" class="page">
   <h2>⚙ SETTINGS</h2>
   <div class="card">
-    <label for="language">言語 / Language / 语言</label>
+    <label for="language">
+      言語 / Language / 语言
+    </label>
     <select id="language">
       <option>日本語</option>
       <option>English</option>
@@ -169,35 +361,203 @@ footer {
 
 </main>
 
-<footer>HOA TO LAM AI · 2027</footer>
+<footer>
+  HOA TO LAM AI · 2027
+</footer>
 
 <script>
+
+// ページ切り替え
 function showPage(pageId) {
   document.querySelectorAll('.page').forEach(page => {
     page.classList.remove('active');
   });
+
   document.getElementById(pageId).classList.add('active');
 }
 
+// 聖典PDFの言語切り替え
 function loadScripture() {
-  const chapter = document.getElementById('chapter').value;
+  const language =
+    document.getElementById('scriptureLanguage').value;
+
+  const chapter =
+    document.getElementById('chapter').value;
+
+  const pdfFiles = {
+    "ja": "HOA_DONG_.pdf",
+    "en": "HOA_DONG_EN.pdf",
+    "zh-CN": "HOA_DONG_ZH_CN.pdf",
+    "zh-TW": "HOA_DONG_ZH_TW.pdf"
+  };
+
+  const pdf = pdfFiles[language];
 
   document.getElementById('scriptureText').innerHTML = `
     <h3>HOA DONG — 第${chapter}巻</h3>
-    <iframe
-      src="HOA_DONG_.pdf"
-      width="100%"
-      height="700"
-      style="border:none; border-radius:12px;">
-    </iframe>
+    <iframe src="${pdf}" title="HOA DONG PDF"></iframe>
     <p>
-      <a href="HOA_DONG_.pdf" target="_blank">
+      <a href="${pdf}" target="_blank">
         聖典PDFを別画面で開く
       </a>
     </p>
   `;
-}</script>
+}
+
+// 聖地の座標
+const sacredLatitude = 35.3631153;
+const sacredLongitude = 139.4574304;
+
+let currentBearing = null;
+let currentHeading = null;
+
+// 2地点間の方位角を計算
+function calculateBearing(lat1, lon1, lat2, lon2) {
+  const toRad = deg => deg * Math.PI / 180;
+  const toDeg = rad => rad * 180 / Math.PI;
+
+  const p1 = toRad(lat1);
+  const p2 = toRad(lat2);
+  const deltaLon = toRad(lon2 - lon1);
+
+  const y = Math.sin(deltaLon) * Math.cos(p2);
+  const x =
+    Math.cos(p1) * Math.sin(p2) -
+    Math.sin(p1) * Math.cos(p2) * Math.cos(deltaLon);
+
+  return (toDeg(Math.atan2(y, x)) + 360) % 360;
+}
+
+// コンパス表示を更新
+function updateCompass() {
+  if (currentBearing === null) return;
+
+  ['Home', 'Dua'].forEach(name => {
+    const needle = document.getElementById('needle' + name);
+    const status = document.getElementById('status' + name);
+
+    if (!needle || !status) return;
+
+    if (currentHeading === null) {
+      status.textContent =
+        '聖地の方位角：' + Math.round(currentBearing) +
+        '° ／ 方位センサーの準備中です。';
+      return;
+    }
+
+    const relativeDirection =
+      (currentBearing - currentHeading + 360) % 360;
+
+    needle.style.transform =
+      'translate(-50%, -50%) rotate(' +
+      relativeDirection + 'deg)';
+
+    status.textContent =
+      '聖地の方向：' + Math.round(currentBearing) +
+      '° ／ 端末の向きに合わせて矢印が動きます。';
+  });
+}
+
+// 方位センサー
+function handleOrientation(event) {
+  if (event.webkitCompassHeading !== undefined &&
+      event.webkitCompassHeading !== null) {
+    currentHeading = event.webkitCompassHeading;
+  } else if (event.alpha !== null) {
+    currentHeading = (360 - event.alpha + 360) % 360;
+  }
+
+  updateCompass();
+}
+
+let sensorStarted = false;
+
+// コンパス開始
+async function startCompass(page) {
+  const statusId =
+    page === 'home' ? 'statusHome' : 'statusDua';
+
+  const status = document.getElementById(statusId);
+
+  if (!navigator.geolocation) {
+    status.textContent =
+      'この端末では位置情報を利用できません。';
+    return;
+  }
+
+  status.textContent = '現在地を取得しています...';
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      currentBearing = calculateBearing(
+        lat,
+        lon,
+        sacredLatitude,
+        sacredLongitude
+      );
+
+      status.textContent =
+        '現在地を取得しました。方位センサーを確認しています...';
+
+      updateCompass();
+
+      if (!sensorStarted) {
+        sensorStarted = true;
+
+        if (typeof DeviceOrientationEvent !== 'undefined' &&
+            typeof DeviceOrientationEvent.requestPermission === 'function') {
+
+          DeviceOrientationEvent.requestPermission()
+            .then(permission => {
+              if (permission === 'granted') {
+                window.addEventListener(
+                  'deviceorientation',
+                  handleOrientation,
+                  true
+                );
+              } else {
+                status.textContent =
+                  '方位センサーが許可されませんでした。';
+              }
+            })
+            .catch(() => {
+              status.textContent =
+                '方位センサーを利用できません。';
+            });
+
+        } else {
+          window.addEventListener(
+            'deviceorientationabsolute',
+            handleOrientation,
+            true
+          );
+
+          window.addEventListener(
+            'deviceorientation',
+            handleOrientation,
+            true
+          );
+        }
+      }
+    },
+
+    function(error) {
+      status.textContent =
+        '現在地を取得できません。位置情報の許可を確認してください。';
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+  );
+}
+
+</script>
 
 </body>
 </html>
-  
