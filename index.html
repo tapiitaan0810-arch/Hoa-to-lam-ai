@@ -181,10 +181,22 @@ function showPage(pageId) {
 
 function loadScripture() {
   const chapter = document.getElementById('chapter').value;
-  document.getElementById('scriptureText').innerHTML =
-    '<p>第' + chapter + '巻の聖典データはまだ登録されていません。</p>';
-}
-</script>
+
+  document.getElementById('scriptureText').innerHTML = `
+    <h3>HOA DONG — 第${chapter}巻</h3>
+    <iframe
+      src="HOA_DONG_.pdf"
+      width="100%"
+      height="700"
+      style="border:none; border-radius:12px;">
+    </iframe>
+    <p>
+      <a href="HOA_DONG_.pdf" target="_blank">
+        聖典PDFを別画面で開く
+      </a>
+    </p>
+  `;
+}</script>
 
 </body>
 </html>
